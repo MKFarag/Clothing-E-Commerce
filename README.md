@@ -1,145 +1,145 @@
-# متجر الأزياء الكاجوال والإكسسوارات (نسخة عرض أمامية فقط)
+# Arabic Casual Women's Clothing & Accessories Storefront (Frontend-Only Demo)
 
-نموذج أولي تفاعلي بواجهة عربية كاملة (`RTL`) لمتجر ملابس كاجوال وإكسسوارات للبنات (١٤–٢٠ سنة) مع لوحة تحكم للإدارة، مصمم للعرض على العميل قبل بناء الخادم الخلفي.
+An interactive Arabic (`RTL`) frontend-only demo for a casual women's clothing and accessories e-commerce storefront (ages 14–20) with an Admin/Owner management dashboard, built for client design and pricing review before developing the backend.
 
-- **التقنيات المستخدمة:** React 19 + TypeScript + Vite + Tailwind CSS v4 + React Router.
-- **اسم العلامة التجارية:** محفوظ في ثابت واحد داخل `src/config/brand.ts` (`BRAND_NAME`).
+- **Stack:** React 19 + TypeScript + Vite + Tailwind CSS v4 + React Router.
+- **Brand Name:** Kept in a single constant inside `src/config/brand.ts` (`BRAND_NAME`).
 
 ---
 
-## ١. طريقة التشغيل محلياً
+## 1. How to Run Locally
 
-### المتطلبات
-- Node.js (الإصدار 18 أو أحدث)
+### Prerequisites
+- Node.js (v18 or newer)
 - npm
 
-### خطوات التشغيل
+### Commands
 ```bash
-# ١. تثبيت الاعتماديات
+# 1. Install dependencies
 npm install
 
-# ٢. تشغيل خادم التطوير
+# 2. Start the development server
 npm run dev
 
-# ٣. فحص الأنواع وبناء نسخة الإنتاج
+# 3. Type-check and build for production
 npm run build
 
-# ٤. معاينة نسخة الإنتاج محلياً
+# 4. Preview the production build locally
 npm run preview
 ```
 
 ---
 
-## ٢. حسابات التجربة والإيميلات المحاكاة (Demo Emails)
+## 2. Demo Accounts & Simulated Emails
 
-### أ) إيميلات حسابات التجربة لتسجيل الدخول
-كلمة المرور الموحدة لجميع الحسابات التجريبية هي: `Demo@123` (ويمكن تعبئة بيانات الحسابات الثلاثة الرئيسية بضغطة واحدة من صفحة `/login`).
+### A) Demo Login Accounts
+All demo accounts share the password `Demo@123` (the three main roles also have one-click fill buttons on `/login`).
 
-| الدور | البريد الإلكتروني | كلمة المرور | الوجهة بعد الدخول |
+| Role | Email | Password | Post-Login Destination |
 | --- | --- | --- | --- |
-| عميلة (`Customer`) | `customer@demo.com` | `Demo@123` | المتجر (`/`) وحساب العميلة (`/account*`) |
-| عميلة إضافية (في البيانات الأولية) | `hana@example.com` | `Demo@123` | المتجر (`/`) وحساب العميلة (`/account*`) |
-| مالكة المتجر (`Owner`) | `owner@demo.com` | `Demo@123` | لوحة التحكم (`/dashboard*`) |
-| مدير النظام (`Admin`) | `admin@demo.com` | `Demo@123` | لوحة التحكم (`/dashboard*`) |
+| Customer | `customer@demo.com` | `Demo@123` | Storefront (`/`) & Customer Account (`/account*`) |
+| Extra Seeded Customer | `hana@example.com` | `Demo@123` | Storefront (`/`) & Customer Account (`/account*`) |
+| Owner | `owner@demo.com` | `Demo@123` | Dashboard (`/dashboard*`) |
+| Admin | `admin@demo.com` | `Demo@123` | Dashboard (`/dashboard*`) |
 
-### ب) سجل الإيميلات المحاكاة (`/dashboard/emails`)
-- تتضمن لوحة التحكم صفحة **«الإيميلات المرسلة»** (`/dashboard/emails`) لمعاينة الإيميلات التلقائية التي يولدها النظام عند تسجيل الطلبات.
-- تبدأ البيانات الأولية برسالة تجريبية للطلب رقم `#1005` مرسلة إلى `owner@demo.com`.
-- عند إتمام أي طلب جديد من صفحة `/checkout` أو الضغط على زر **«محاكاة طلب جديد»** في الشريط العلوي للوحة التحكم، يُسجّل إشعار جديد وتُضاف رسالة معاينة بعنوان `طلب جديد #<رقم الطلب>` تلقائياً في سجل الإيميلات.
+### B) Simulated Email Log (`/dashboard/emails`)
+- The dashboard includes an **Email Log** page (`/dashboard/emails`) styled as an email preview inbox.
+- Initial seed data includes a sample email for order `#1005` sent to `owner@demo.com`.
+- Every time a new order is placed via `/checkout` or created with the **"محاكاة طلب جديد"** (Simulate New Order) button in the dashboard topbar, both an unread notification and a simulated email (`"طلب جديد #<number>"`) are automatically logged.
 
 ---
 
-## ٣. هيكل المجلدات
+## 3. Folder Structure
 
 ```text
 public/
-  _redirects                  # قاعدة إعادة التوجيه لـ Netlify و Cloudflare Pages
+  _redirects                  # SPA fallback rule for Netlify and Cloudflare Pages
 src/
-  api/                        # طبقة الاتصال بالبيانات (حالياً محاكاة + localStorage)
+  api/                        # Data access layer (mock + localStorage, ~300ms async delay)
     _mock/
-      seed.ts                 # البيانات التجريبية الأولية (٥ أقسام، ١٤ منتجاً، عرضان، ٥ طلبات)
-      storage.ts              # قراءة/كتابة localStorage مع تأخير ~٣٠٠ms
-    authApi.ts                # تسجيل الدخول، إنشاء حساب، تغيير كلمة المرور، الجلسة
-    cartApi.ts                # حفظ واسترجاع عناصر سلة التسوق
-    categoriesApi.ts          # عرض وإدارة الأقسام
-    emailLogApi.ts            # سجل الإيميلات المحاكاة
-    favoritesApi.ts           # حفظ المفضلة
-    notificationsApi.ts       # الإشعارات وتحديد المقروء
-    offersApi.ts              # العروض وحساب السعر الفعلي getEffectivePrice
-    ordersApi.ts              # إنشاء الطلبات، تحديث الحالة، بيانات الشحن، تأكيد الدفع
-    productsApi.ts            # عرض وبحث وفلترة وإدارة المنتجات
-    index.ts                  # نقطة التصدير الموحدة لـ src/api/*
+      seed.ts                 # Initial Arabic seed (5 categories, 14 products, 2 offers, 5 orders)
+      storage.ts              # localStorage read/write helpers & async delay
+    authApi.ts                # Login, register, changePassword, me, logout
+    cartApi.ts                # Persist & load cart items
+    categoriesApi.ts          # Categories CRUD
+    emailLogApi.ts            # Simulated sent emails list
+    favoritesApi.ts           # Favorites persistence
+    notificationsApi.ts       # List, markRead, markAllRead
+    offersApi.ts              # Offers CRUD & getEffectivePrice helper
+    ordersApi.ts              # Create order, listMine, listAll, get, updateStatus, setShipping, confirmPayment
+    productsApi.ts            # List/filter/sort & products CRUD
+    index.ts                  # Unified export barrel for src/api/*
   components/
-    icons/Icons.tsx           # أيقونات SVG مدمجة
-    ui/                       # مكونات الواجهة الأساسية (Button, Input, Badge, ImagePlaceholder, Modal, Toast)
+    icons/Icons.tsx           # Inline SVG icons
+    ui/                       # UI primitives (Button, Input, Badge, ImagePlaceholder, Modal, Toast)
   config/
-    brand.ts                  # ثابت اسم العلامة التجارية BRAND_NAME
-  constants/                  # الأدوار، حالات الطلب، طرق/حالات الدفع، المحافظات، المسارات
+    brand.ts                  # Single BRAND_NAME constant
+  constants/                  # Roles, order statuses, payment methods/statuses, governorates, routes
   features/
-    auth/                     # AuthContext و RequireRole و roleRedirect
+    auth/                     # AuthContext, RequireRole, roleRedirect
     cart/                     # CartContext
-    dashboard/                # DashboardContext و CategoriesModal و ProductFormCard و SalesBarChart
+    dashboard/                # DashboardContext, CategoriesModal, ProductFormCard, SalesBarChart
     favorites/                # FavoritesContext
-    products/                 # ProductCard و ProductGridSkeleton
+    products/                 # ProductCard, ProductGridSkeleton
   layouts/
-    StorefrontLayout.tsx      # شريط الإعلانات، الهيدر، البحث، قائمة الحساب، الفوتر
-    DashboardLayout.tsx       # القائمة الجانبية، الشريط العلوي، الجرس، محاكاة طلب جديد
-  pages/                      # صفحات المتجر والحساب ولوحة التحكم والفاتورة القابلة للطباعة
-  types/index.ts              # نماذج TypeScript المشتركة (DTOs)
-  utils/                      # تنسيق الأسعار والتواريخ العربية، حساب الخصومات، حالات الشارات
-  App.tsx                     # تركيب Providers والتطبيق
-  router.tsx                  # تعريف المسارات وحماية الأدوار
-  index.css                   # متغيرات Tailwind v4 (@theme) وإعدادات الطباعة (@media print)
+    StorefrontLayout.tsx      # Announcement bar, header, search modal, account menu, footer
+    DashboardLayout.tsx       # Sidebar nav, topbar, simulate order CTA, notification bell, user menu
+  pages/                      # Storefront, auth, customer account, dashboard, and printable invoice pages
+  types/index.ts              # Shared TypeScript DTO interfaces
+  utils/                      # Arabic digit/price/date formatting, offer pricing, status badge mapping
+  App.tsx                     # Root providers & router setup
+  router.tsx                  # Route definitions & role-based guards
+  index.css                   # Tailwind v4 @theme tokens & @media print styles
 ```
 
 ---
 
-## ٤. كيفية استبدال `src/api/*` بالواجهة البرمجية الحقيقية (`.NET API`) لاحقاً
+## 4. Replacing `src/api/*` with a Real `.NET API`
 
-تم عزل كل عمليات الوصول للبيانات داخل مجلد `src/api/*`؛ جميع المكونات والصفحات لا تستورد البيانات التجريبية مباشرة، وتتعامل فقط مع دوال `async` تُرجع `Promise<T>` مطابقة لعقود REST:
+All UI components access data exclusively through `src/api/*` (never importing `_mock` or `seed` directly). Every API function is `async` and returns typed promises matching standard REST endpoints:
 
-1. **إنشاء عميل HTTP موحد** (مثلاً `src/api/httpClient.ts`) يقرأ عنوان الخادم من `import.meta.env.VITE_API_BASE_URL` ويرفق رمز المصادقة (`Authorization: Bearer ...` أو `credentials: 'include'` لملفات تعريف الارتباط) ويُرجع رسائل الأخطاء بالعربية.
-2. **استبدال محتوى ملفات `src/api/*`** مع الإبقاء على نفس أسماء الدوال والتواقيع والأنواع في `src/types/index.ts`:
-   - `authApi`: `POST /api/auth/login`، `POST /api/auth/register`، `POST /api/auth/change-password`، `GET /api/auth/me`، `POST /api/auth/logout`.
-   - `categoriesApi`: `GET /api/categories`، `POST /api/categories`، `PUT /api/categories/:id`، `DELETE /api/categories/:id`.
-   - `productsApi`: `GET /api/products`، `GET /api/products/:id`، `POST /api/products`، `PUT /api/products/:id`، `DELETE /api/products/:id`.
-   - `offersApi`: `GET /api/offers`، `GET /api/offers/active`، `POST /api/offers`، `PUT /api/offers/:id`، `DELETE /api/offers/:id`.
-   - `ordersApi`: `POST /api/orders`، `GET /api/orders/mine`، `GET /api/orders`، `GET /api/orders/:id`، `PATCH /api/orders/:id/status`، `PATCH /api/orders/:id/shipping`، `PATCH /api/orders/:id/payment`.
-   - `notificationsApi`: `GET /api/notifications`، `PATCH /api/notifications/:id/read`، `PATCH /api/notifications/read-all`.
-   - `emailLogApi`: `GET /api/email-logs`.
-3. **حذف مجلد `src/api/_mock/`** بعد استبدال الملفات، مع الإبقاء على سلة التسوق والمفضلة في `localStorage` أو مزامنتهما مع الخادم عبر `cartApi` و`favoritesApi`.
+1. **Create an HTTP client** (e.g., `src/api/httpClient.ts`) configured with `import.meta.env.VITE_API_BASE_URL`, sending auth tokens (`Authorization: Bearer ...` or `credentials: 'include'`) and mapping API error responses to Arabic messages.
+2. **Swap the implementation inside `src/api/*`** while keeping the exact method names, signatures, and DTO types in `src/types/index.ts`:
+   - `authApi`: `POST /api/auth/login`, `POST /api/auth/register`, `POST /api/auth/change-password`, `GET /api/auth/me`, `POST /api/auth/logout`
+   - `categoriesApi`: `GET /api/categories`, `POST /api/categories`, `PUT /api/categories/:id`, `DELETE /api/categories/:id`
+   - `productsApi`: `GET /api/products`, `GET /api/products/:id`, `POST /api/products`, `PUT /api/products/:id`, `DELETE /api/products/:id`
+   - `offersApi`: `GET /api/offers`, `GET /api/offers/active`, `POST /api/offers`, `PUT /api/offers/:id`, `DELETE /api/offers/:id`
+   - `ordersApi`: `POST /api/orders`, `GET /api/orders/mine`, `GET /api/orders`, `GET /api/orders/:id`, `PATCH /api/orders/:id/status`, `PATCH /api/orders/:id/shipping`, `PATCH /api/orders/:id/payment`
+   - `notificationsApi`: `GET /api/notifications`, `PATCH /api/notifications/:id/read`, `PATCH /api/notifications/read-all`
+   - `emailLogApi`: `GET /api/email-logs`
+3. **Remove `src/api/_mock/`** once connected to the backend, keeping `cartApi` / `favoritesApi` either local or synced with backend endpoints.
 
 ---
 
-## ٥. الاستضافة وإعادة التوجيه (SPA Fallback)
+## 5. Hosting & SPA Fallback
 
-يحتوي المشروع على الملف `public/_redirects` بالسطر التالي:
+`public/_redirects` includes:
 
 ```text
 /* /index.html 200
 ```
 
-يُنسخ هذا الملف تلقائياً إلى مجلد `dist/` عند تنفيذ `npm run build` لضمان عمل مسارات React Router مباشرة دون خطأ `404` عند النشر على **Netlify** أو **Cloudflare Pages**.
+Vite automatically copies this file into `dist/_redirects` during `npm run build` so direct deep-links and refreshes work on **Netlify** and **Cloudflare Pages**.
 
 ---
 
-## ٦. القيود الحالية المعروفة (Known Limitations)
+## 6. Known Limitations
 
-1. **التخزين محلي فقط (`localStorage`):** جميع التعديلات (الطلبات، المنتجات، العروض، الأقسام، السلة، المفضلة، الإشعارات، سجل الإيميلات) تُحفظ في متصفح المستخدم الحالي فقط ولا تنتقل بين الأجهزة، وعند مسح بيانات المتصفح تعود للبيانات الأولية.
-2. **المصادقة تجريبية وليست آمنة للإنتاج:** التحقق من كلمة المرور وإدارة الجلسة والصلاحيات محاكاة محلية في الواجهة فقط لحين ربط `.NET API` مع JWT أو Cookies محمية على الخادم.
-3. **عدم وجود رفع حقيقي للصور والملفات:** تعتمد صور المنتجات على مكون `ImagePlaceholder` (وصف نصي أو رابط URL مباشر)، كما أن إرفاق صورة إثبات التحويل لإنستاباي/فودافون كاش يعرض معاينة محلية ويحفظ اسم الملف فقط دون رفعه لخادم تخزين.
-4. **محاكاة البريد الإلكتروني والإشعارات:** سجل «الإيميلات المرسلة» والإشعارات يعرض محاكاة داخلية عند إنشاء أو محاكاة الطلبات ولا يرسل رسائل بريد إلكتروني فعلية عبر SMTP.
-5. **رسوم الشحن منفصلة:** تكلفة التوصيل لا تدخل في إجمالي الطلب داخل النظام وتُحدد وتُحصّل بشكل منفصل عبر شركة الشحن الخارجية.
-6. **تعدد جلسات العمل:** زر «محاكاة طلب جديد» ومخزون المنتجات يعتمدان على حالة المتصفح المحلي ولا يوجد قفل معاملات متزامن (Concurrency) مثل قواعد البيانات الخلفية.
+1. **Browser-only persistence (`localStorage`):** All orders, products, categories, offers, cart items, favorites, notifications, and email logs are stored locally in the browser and do not sync across devices or sessions; clearing browser storage resets data to the initial seed.
+2. **Mock authentication:** Passwords, session persistence, and role checks are simulated on the client and are not production-secure until backed by `.NET API` (`JWT` / `HttpOnly` cookies).
+3. **No real image/file upload:** Product media use `<ImagePlaceholder />` text blocks or direct URLs, and InstaPay / Vodafone Cash transfer screenshots only preview locally and store the filename string.
+4. **Simulated email & notifications:** The `/dashboard/emails` view only previews simulated notifications stored locally; no real SMTP emails are dispatched.
+5. **Shipping fee handled externally:** Shipping cost is excluded from order totals and collected separately by the external courier.
+6. **No concurrency control:** Stock deduction and simulated orders operate on local browser state without database-level transactions.
 
 ---
 
-## ٧. ما تبقى لاستكمال النسخة الإنتاجية (بعد مرحلة العرض)
+## 7. Remaining Work for Production Launch
 
-جميع مراحل الواجهة الأمامية التجريبية (المراحل ٠ إلى ٧) مكتملة وجاهزة للعرض على العميل. ما ينقص المشروع للتحول إلى متجر إنتاجي حقيقي هو:
+All frontend demo phases (Phases 0–7) are complete for client demonstration. Moving to production requires:
 
-1. **بناء وربط `.NET API` وقاعدة البيانات:** استبدال ملفات المحاكاة في `src/api/*` و`localStorage` بطلبات HTTP حقيقية، مع مصادقة آمنة (`JWT` أو `HttpOnly Cookies`) وتحقق فعلي من الصلاحيات والمخزون على الخادم.
-2. **خدمة رفع وتخزين الملفات والصور:** استبدال كتل `ImagePlaceholder` بصور المنتجات الحقيقية وصورة العرض الرئيسية، وإضافة رفع فعلي لصور المنتجات في لوحة التحكم وإثباتات التحويل (إنستاباي وفودافون كاش) بدلاً من الاكتفاء باسم الملف والمعاينة المحلية.
-3. **إرسال بريد إلكتروني وإشعارات حقيقية:** ربط إشعارات الطلبات بإرسال فعلي عبر خادم البريد (SMTP / مزود بريد) بدلاً من المحاكاة في `/dashboard/emails`.
-4. **تخصيص هوية العلامة التجارية وبيانات التواصل:** استبدال اسم العلامة التجريبي `'xxxxx'` في `src/config/brand.ts` بالاسم النهائي، وتحديث رقم التحويل التجريبي `OWNER_PAYMENT_NUMBER` في `src/constants/paymentMethods.ts` برقم التاجر الحقيقي، وإضافة قنوات التواصل الفعلية (واتساب، بريد، إنستغرام) وصفحات السياسات (الاستبدال والاسترجاع، الخصوصية).
-5. **الاختبارات الآلية (`Unit` / `E2E`) وتكامل الشحن:** إضافة اختبارات آلية قبل النشر الفعلي، والربط مع بوابة شركة شحن (مثل بوسطة/أرامكس) إذا رغب العميل في احتساب رسوم الشحن أو إصدار البوليصات آلياً.
+1. **Real `.NET API` & database:** Replace `src/api/*` mocks with live HTTP endpoints, server-side authorization, and transactional stock validation.
+2. **Media storage & real photography:** Replace `BRAND_NAME = 'xxxxx'` in `src/config/brand.ts`, update `OWNER_PAYMENT_NUMBER` in `src/constants/paymentMethods.ts`, replace placeholders with real photos, and implement server/cloud upload for product images and payment transfer screenshots.
+3. **Real email delivery (SMTP):** Send transactional confirmation and admin alert emails from the backend.
+4. **Storefront contact & policy pages:** Add real contact channels (WhatsApp, Instagram, email) and return/privacy policy pages.
+5. **Automated testing & courier integration:** Add unit/E2E tests and integrate shipping courier APIs if automated rate calculation or label generation is desired.
