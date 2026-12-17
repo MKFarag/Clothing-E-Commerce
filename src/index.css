@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F6F1EA;
+  --color-ink: #161413;
+  --color-blush: #EBD3D0;
+  --color-muted: #5E5651;
+  --color-line: #DDD3C8;
+  --color-footer: #CFC6BC;
+
+  --font-serif: "Noto Serif Arabic", Georgia, serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #161413 !important;
+  }
+}
